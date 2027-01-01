@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★フェスタイテ 当日用</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="フェスタイテ">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efefef,#141414);--pane:light-dark(#ffffff,#1e1e1e);--ink:light-dark(#151515,#ececec);--sub:light-dark(#666,#9a9a9a);--line:light-dark(#dcdcdc,#333);--acc:#1e63d6;--heart:#e0162b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--pane);padding:0 14px}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--pane);border-bottom:1px solid var(--line);height:60px}
+#festSel{flex:1;font-size:16px;font-weight:700;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--pane);min-height:44px}
+#readBtn{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+</style>
+<header id="top">
+  <select id="festSel" aria-label="フェスを選ぶ"></select>
+  <button id="readBtn">読み込み</button>
+  <button id="menuBtn" aria-label="メニュー">≡</button>
+</header>
+
+<style>
+#grid{position:relative;overflow:auto;height:calc(100dvh - 60px);-webkit-overflow-scrolling:touch}
+#inner{position:relative}
+#hdr{position:sticky;top:0;z-index:4;display:flex;height:48px;background:var(--bg)}
+#hdr .corner{position:sticky;left:0;z-index:5;flex:none;width:30px;background:var(--bg)}
+#hdr .vh{flex:none;margin-right:4px;border-radius:0 0 6px 6px;font-weight:700;font-size:13px;line-height:1.15;padding:3px 5px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#hdr .info{padding:14px 8px;color:var(--sub);font-size:13px;white-space:nowrap}
+#body{display:flex;position:relative}
+#axis{position:sticky;left:0;z-index:3;flex:none;width:30px;background:var(--bg);border-right:2px solid var(--sub)}
+#axis div{position:absolute;right:4px;font-size:15px;transform:translateY(-50%)}
+#lanes{position:relative;flex:none}
+.hl{position:absolute;left:0;right:0;border-top:2px dotted color-mix(in srgb,var(--sub) 35%,transparent)}
+.hl.h{border-top:2px solid color-mix(in srgb,var(--sub) 35%,transparent)}
+.b{position:absolute;border-radius:7px;padding:2px 5px;overflow:hidden;border:1px solid rgb(0 0 0/.25);cursor:pointer;display:flex;flex-direction:column;text-align:left}
+.b .t{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.2}
+.b .n{font-weight:700;font-size:14px;line-height:1.2;overflow:hidden;flex:1;word-break:break-all}
+.b .v{font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b .h{position:absolute;top:2px;right:3px;background:#fff;color:var(--heart);border-radius:10px;padding:0 5px;font-size:12px;font-weight:800;line-height:18px}
+.b.tk{background:#9e9e9e;color:#fff}
+#nowLine{position:absolute;left:0;right:0;border-top:2px solid var(--heart);z-index:2;pointer-events:none}
+.empty{padding:40px 20px;text-align:center;color:var(--sub)}
+</style>
+<style>
+#shot{height:calc(100dvh - 60px);overflow:auto;background:var(--pane);padding:10px 12px 40px}
+#shot .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#shot .bar button{min-height:36px;padding:0 12px;font-weight:700}
+#shot .bar button[aria-pressed=true]{background:light-dark(#c7e0fb,#203a5c)}
+#shot .bar .back{margin-left:auto}
+#shot h2{font-size:17px;margin:2px 0 6px;line-height:1.3}
+#shot .hr{font-size:12px;color:var(--sub);border-top:1px solid var(--line);margin-top:4px;padding-top:2px}
+#shot .r{display:grid;grid-template-columns:auto 4.6em minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 0;font-size:14px;line-height:1.25}
+#shot .r b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#shot .vp{border-radius:5px;padding:1px 4px;font-size:11px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#shot .g{font-weight:700;overflow-wrap:anywhere}
+#shot .g i{font-style:normal;color:var(--heart);font-weight:800;margin-left:4px}
+#shot .tk{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+#shot.all .r{font-size:13px;padding:1px 0}
+#shot .tkr{color:var(--sub)}
+#shot .tkr .g{font-weight:400}
+</style>
+<section id="shot" hidden></section>
+<main id="grid"><div id="inner"><div id="hdr"></div><div id="body"><div id="axis"></div><div id="lanes"></div></div></div></main>
+
+<style>
+#filter{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;background:var(--pane);border-radius:30px;box-shadow:0 3px 14px rgb(0 0 0/.25);overflow:hidden;z-index:6}
+#filter button{border:0;border-radius:0;min-width:92px;font-size:17px;font-weight:700;background:none}
+#filter button+button{border-left:1px solid var(--line)}
+#filter button[aria-pressed=true]{background:light-dark(#c7e0fb,#203a5c)}
+#filter .hh{color:var(--heart)}
+</style>
+<nav id="filter">
+  <button data-lv="0">ALL</button>
+  <button data-lv="1"><span class="hh">♥1</span>以上</button>
+  <button data-lv="2"><span class="hh">♥2</span></button>
+  <button id="shotBtn" style="min-width:64px">1枚</button>
+</nav>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--pane);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.sheet h2{margin:0 0 4px;font-size:20px}
+.sheet .sub{color:var(--sub);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1}
+.hlab{font-weight:700;margin-top:12px}
+.hb[aria-pressed=true]{background:var(--heart);border-color:var(--heart);color:#fff;font-weight:800}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#drop{position:relative;border:2px dashed var(--line);border-radius:14px;padding:22px 12px;text-align:center;color:var(--sub);margin-top:12px}
+#file{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#thumbs div{position:relative}
+#thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px}
+#thumbs button{position:absolute;top:-8px;right:-8px;min-height:28px;width:28px;padding:0;border-radius:50%}
+textarea{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--pane);margin-top:10px}
+#readResult pre{white-space:pre-wrap;font:inherit;margin:10px 0 0}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw}
+</style>
+<div class="sheet" id="readSheet" hidden><div>
+  <h2>タイテを読み込む</h2>
+  <p class="sub" style="margin:0">画像は何枚でもまとめて選べます。同じ日・同じイベント名なら、あとから読ませた画像も同じフェスに足されます。</p>
+  <div id="drop"><input type="file" id="file" accept="image/*" multiple aria-label="タイテ画像を選ぶ">タップして画像を選ぶ（貼り付けも可）</div>
+  <div id="thumbs"></div>
+  <textarea id="extra" rows="2" placeholder="イベント名や日付が画像にないときはここに"></textarea>
+  <div class="row"><button id="readClose">閉じる</button><button id="readGo" class="pri" disabled>読み取る</button></div>
+  <div id="readResult"></div>
+</div></div>
+
+<div class="sheet" id="slotSheet" hidden><div id="slotBox"></div></div>
+
+<style>
+#editBox label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+#editBox input:not([type=checkbox]),#editBox select,#impText{width:100%;min-height:44px;font-size:16px;font-weight:400;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--pane);margin-top:4px}
+#editBox .tm{display:flex;gap:8px;align-items:center}
+#editBox .ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:400}
+#editBox .ck input{width:22px;height:22px}
+.err{color:var(--heart);font-weight:700;margin:12px 0 0;white-space:pre-wrap}
+.err:empty{display:none}
+</style>
+<div class="sheet" id="editSheet" hidden><div id="editBox"></div></div>
+
+<div class="sheet" id="impSheet" hidden><div>
+  <h2>コピーしたデータを取り込む</h2>
+  <p class="sub" id="impHelp" style="margin:0"></p>
+  <div class="row"><button id="impPaste" class="pri">貼り付けて取り込む</button></div>
+  <textarea id="impText" rows="3" aria-label="コピーしたデータ" placeholder="ボタンで貼れないときは、ここに長押しで貼り付け"></textarea>
+  <p class="err" id="impErr"></p>
+  <div class="row"><button id="impClose">閉じる</button></div>
+</div></div>
+
+<div class="sheet" id="menuSheet" hidden><div>
+  <h2>メニュー</h2>
+  <div class="sub" id="offState" hidden></div>
+  <div class="row"><button id="addBtn">枠を追加</button><button id="festBtn">フェス名・会場名を直す</button></div>
+  <div class="row"><button id="sendBtn">当日用アプリへコピー</button></div>
+  <div class="row"><button id="impBtn">コピーしたデータを取り込む</button></div>
+  <div class="row"><button id="copyBtn">♥の枠をテキストでコピー</button></div>
+  <div class="row"><button id="delBtn">このフェスを消す</button></div>
+  <div class="row"><button id="install" hidden>Macアプリとして入れる</button></div>
+  <div class="row"><button id="menuClose">閉じる</button></div>
+</div></div>
+
+<div id="toast" hidden></div>
+
+<script>self.FES_LOCAL = true;</script>
+<script src="tt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
